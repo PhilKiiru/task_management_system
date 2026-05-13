@@ -1,9 +1,9 @@
 <?php 
 
 function get_all_users($conn){
-	$sql = "SELECT * FROM users WHERE role =? ";
+	$sql = "SELECT * FROM users";
 	$stmt = $conn->prepare($sql);
-	$stmt->execute(["employee"]);
+	$stmt->execute();
 
 	if($stmt->rowCount() > 0){
 		$users = $stmt->fetchAll();
@@ -14,19 +14,19 @@ function get_all_users($conn){
 
 
 function insert_user($conn, $data){
-	$sql = "INSERT INTO users (full_name, username, password, role) VALUES(?,?,?, ?)";
+	$sql = "INSERT INTO users (full_name, username, password) VALUES(?,?,?)";
 	$stmt = $conn->prepare($sql);
 	$stmt->execute($data);
 }
 
 function update_user($conn, $data){
-	$sql = "UPDATE users SET full_name=?, username=?, password=?, role=? WHERE id=? AND role=?";
+	$sql = "UPDATE users SET full_name=?, username=?, password=? WHERE id=?";
 	$stmt = $conn->prepare($sql);
 	$stmt->execute($data);
 }
 
 function delete_user($conn, $data){
-	$sql = "DELETE FROM users WHERE id=? AND role=?";
+	$sql = "DELETE FROM users WHERE id=?";
 	$stmt = $conn->prepare($sql);
 	$stmt->execute($data);
 }
@@ -51,9 +51,9 @@ function update_profile($conn, $data){
 }
 
 function count_users($conn){
-	$sql = "SELECT id FROM users WHERE role='employee'";
+	$sql = "SELECT id FROM users";
 	$stmt = $conn->prepare($sql);
-	$stmt->execute([]);
+	$stmt->execute();
 
 	return $stmt->rowCount();
 }

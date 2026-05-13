@@ -1,6 +1,6 @@
 <?php 
 session_start();
-if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "admin") {
+if (isset($_SESSION['id'])) {
     include "DB_connection.php";
     include "app/Model/User.php";
 
@@ -22,9 +22,9 @@ if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "
 		<?php include "inc/nav.php" ?>
 		<section class="section-1">
 			<h4 class="title">Create Task </h4>
-		   <form class="form-1"
-			      method="POST"
-			      action="app/add-task.php">
+		<form class="form-1"
+			method="POST"
+			action="app/add_task.php">
 			      <?php if (isset($_GET['error'])) {?>
       	  	<div class="danger" role="alert">
 			  <?php echo stripcslashes($_GET['error']); ?>
@@ -48,17 +48,7 @@ if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "
 					<lable>Due Date</lable>
 					<input type="date" name="due_date" class="input-1" placeholder="Due Date"><br>
 				</div>
-				<div class="input-holder">
-					<lable>Assigned to</lable>
-					<select name="assigned_to" class="input-1">
-						<option value="0">Select employee</option>
-						<?php if ($users !=0) { 
-							foreach ($users as $user) {
-						?>
-                  <option value="<?=$user['id']?>"><?=$user['full_name']?></option>
-						<?php } } ?>
-					</select><br>
-				</div>
+
 				<button class="edit-btn">Create Task</button>
 			</form>
 			

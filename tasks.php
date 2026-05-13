@@ -1,7 +1,7 @@
 require_once 'functions_stub.php';
 <?php 
 session_start();
-if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "admin") {
+if (isset($_SESSION['id'])) {
     include "DB_connection.php";
     include "app/Model/Task.php";
     include "app/Model/User.php";
@@ -64,7 +64,7 @@ if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "
 					<th>#</th>
 					<th>Title</th>
 					<th>Description</th>
-					<th>Assigned To</th>
+					<!-- Removed Assigned To column header -->
 					<th>Due Date</th>
 					<th>Status</th>
 					<th>Action</th>
@@ -74,13 +74,7 @@ if (isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role'] == "
 					<td><?=++$i?></td>
 					<td><?=$task['title']?></td>
 					<td><?=$task['description']?></td>
-					<td>
-						<?php 
-                  foreach ($users as $user) {
-						if($user['id'] == $task['assigned_to']){
-							echo $user['full_name'];
-						}}?>
-	            </td>
+					<!-- Removed Assigned To column value -->
 	            <td><?php if($task['due_date'] == "") echo "No Deadline";
 	                      else echo $task['due_date'];
 	               ?></td>

@@ -1,8 +1,8 @@
 <?php 
 session_start();
-if (isset($_SESSION['role']) && isset($_SESSION['id'])) {
+if (isset($_SESSION['id'])) {
 
-if (isset($_POST['user_name']) && isset($_POST['password']) && isset($_POST['full_name']) && $_SESSION['role'] == 'admin') {
+if (isset($_POST['user_name']) && isset($_POST['password']) && isset($_POST['full_name'])) {
 	include "../DB_connection.php";
 
     function validate_input($data) {
@@ -33,7 +33,7 @@ if (isset($_POST['user_name']) && isset($_POST['password']) && isset($_POST['ful
        include "Model/User.php";
        $password = password_hash($password, PASSWORD_DEFAULT);
 
-       $data = array($full_name, $user_name, $password, "employee");
+	$data = array($full_name, $user_name, $password);
        insert_user($conn, $data);
 
        $em = "User created successfully";

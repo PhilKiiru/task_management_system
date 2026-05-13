@@ -31,25 +31,22 @@ if (isset($_POST['user_name']) && isset($_POST['password'])) {
        	   $user = $stmt->fetch();
        	   $usernameDb = $user['username'];
        	   $passwordDb = $user['password'];
-       	   $role = $user['role'];
        	   $id = $user['id'];
 
-       	   if ($user_name === $usernameDb) {
-	       	   	if (password_verify($password, $passwordDb)) {
-	       	   		// Force everyone to be treated as 'user'
-	       	   		$_SESSION['role'] = 'user';
-	       	   		$_SESSION['id'] = $id;
-	       	   		$_SESSION['username'] = $usernameDb;
+        if ($user_name === $usernameDb) {
+        	   if (password_verify($password, $passwordDb)) {
+        	   	$_SESSION['id'] = $id;
+        	   	$_SESSION['username'] = $usernameDb;
                     header("Location: ../index.php");
-	       	   	}else {
-	       	   	   $em = "Incorrect username or password ";
-						   header("Location: ../login.php?error=$em");
-						   exit();
-	       	   }
+        	   }else {
+        	   	   $em = "Incorrect username or password ";
+        			   header("Location: ../login.php?error=$em");
+        			   exit();
+        	   }
        	   }else {
        	   	   $em = "Incorrect username or password ";
-			   header("Location: ../login.php?error=$em");
-			   exit();
+   		   header("Location: ../login.php?error=$em");
+   		   exit();
        	   }
        }
       
