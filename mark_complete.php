@@ -6,7 +6,6 @@ if (isset($_SESSION['id'])) {
         include "app/Model/Task.php";
         $id = $_GET['id'];
         $task = get_task_by_id($conn, $id);
-        // Only allow if the logged-in user owns the task
         if ($task != 0 && $task['assigned_to'] == $_SESSION['id']) {
             if ($task['status'] != 'completed') {
                 $data = array('completed', $id);

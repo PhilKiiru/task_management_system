@@ -15,14 +15,11 @@ if (isset($_SESSION['id'])) {
 
 	// Removed due date and notification logic
 
-	// Pending, in progress, completed counts for this user
 	$pending = 0;
-	$in_progress = 0;
 	$completed = 0;
 	if (is_array($tasks)) {
 		foreach ($tasks as $task) {
 			if ($task['status'] == 'pending') $pending++;
-			if ($task['status'] == 'in_progress') $in_progress++;
 			if ($task['status'] == 'completed') $completed++;
 			
 		}

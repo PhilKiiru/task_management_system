@@ -114,15 +114,3 @@ function count_completed_tasks($conn){
 
 	return $stmt->rowCount();
 }
-
-// Removed count_my_tasks (assigned_to logic)
-
-// Removed count_my_tasks_overdue (assigned_to logic)
-
-// Removed count_my_tasks_NoDeadline (assigned_to logic)
-
-// Removed count_my_pending_tasks (assigned_to logic)
-
-// Removed count_my_in_progress_tasks (assigned_to logic)
-
-// Removed count_my_completed_tasks (assigned_to logic)
