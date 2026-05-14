@@ -17,7 +17,7 @@ if (isset($_SESSION['id'])) {
 <body>
 	<input type="checkbox" id="checkbox">
 	<?php include "inc/header.php" ?>
-	<div class="body">
+	<div class="body">`
 		<?php include "inc/nav.php" ?>
 		<section class="section-1">
 			<h4 class="title">Profile <a href="edit_profile.php">Edit Profile</a></h4>

@@ -4,7 +4,8 @@
 			<img src="img/user.jpg" style="cursor:pointer;">
 		</a>
 		<?php
-		// Fetch user's full name if available
+		
+		// Fetch user's name 
 		if (!isset($user_sidebar)) {
 			if (isset($_SESSION['id'])) {
 				include_once __DIR__ . '/../DB_connection.php';
@@ -23,6 +24,7 @@
 			?>
 		</h4>
 	</div>
+
 	<!-- Navigation Bar for all users -->
 	<ul id="navList">
 		<li>
