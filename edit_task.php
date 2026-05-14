@@ -12,7 +12,6 @@ if (isset($_SESSION['id'])) {
 	$id = $_GET['id'];
 	$task = get_task_by_id($conn, $id);
 
-	// Only allow editing if the logged-in user owns the task
 	if ($task == 0 || $task['assigned_to'] != $_SESSION['id']) {
 		header("Location: tasks.php");
 		exit();

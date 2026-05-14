@@ -2,7 +2,7 @@
 session_start();
 if (isset($_SESSION['id'])) {
 
-	 include "DB_connection.php";
+	include "DB_connection.php";
 	include "app/Model/Task.php";
 	include "app/Model/User.php";
 
@@ -10,6 +10,8 @@ if (isset($_SESSION['id'])) {
 	$user_id = $_SESSION['id'];
 	$tasks = get_all_tasks($conn, $user_id);
 	$num_task = is_array($tasks) ? count($tasks) : 0;
+	$due_today_tasks = get_all_tasks_due_today($conn, $user_id);
+	$due_today = is_array($due_today_tasks) ? count($due_today_tasks) : 0;
 
 	// Removed due date and notification logic
 
@@ -22,6 +24,7 @@ if (isset($_SESSION['id'])) {
 			if ($task['status'] == 'pending') $pending++;
 			if ($task['status'] == 'in_progress') $in_progress++;
 			if ($task['status'] == 'completed') $completed++;
+			
 		}
 	}
  ?>
@@ -39,19 +42,17 @@ if (isset($_SESSION['id'])) {
 		<?php include "inc/nav.php" ?>
 		<section class="section-1">
 			<div class="dashboard">
-				   <!-- Removed user count dashboard item for regular users -->
 				<div class="dashboard-item">
 					<i class="fa fa-tasks"></i>
 					<span><?=$num_task?> All Tasks</span>
 				</div>
-				<!-- Removed Overdue, No Deadline, Due Today, Notifications dashboard items -->
+				<div class="dashboard-item">
+					<i class="fa fa-calendar"></i>
+					<span><?=$due_today?> Due Today</span>
+				</div>
 				<div class="dashboard-item">
 					<i class="fa fa-square-o"></i>
 					<span><?=$pending?> Pending</span>
-				</div>
-				<div class="dashboard-item">
-					<i class="fa fa-spinner"></i>
-					<span><?=$in_progress?> In progress</span>
 				</div>
 				<div class="dashboard-item">
 					<i class="fa fa-check-square-o"></i>
