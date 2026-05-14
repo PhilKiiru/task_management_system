@@ -1,7 +1,27 @@
 <nav class="side-bar">
 	<div class="user-p">
-		<img src="img/user.jpg">
-		<h4>@<?=$_SESSION['username']?></h4>
+		<a href="profile.php">
+			<img src="img/user.jpg" style="cursor:pointer;">
+		</a>
+		<?php
+		// Fetch user's full name if available
+		if (!isset($user_sidebar)) {
+			if (isset($_SESSION['id'])) {
+				include_once __DIR__ . '/../DB_connection.php';
+				include_once __DIR__ . '/../app/Model/User.php';
+				$user_sidebar = get_user_by_id($conn, $_SESSION['id']);
+			}
+		}
+		?>
+		<h4>
+			<?php
+			if (!empty($user_sidebar['full_name'])) {
+				echo htmlspecialchars($user_sidebar['full_name']);
+			} else {
+				echo '@' . $_SESSION['username'];
+			}
+			?>
+		</h4>
 	</div>
 	<!-- Navigation Bar for all users -->
 	<ul id="navList">
@@ -11,12 +31,7 @@
 				<span>Dashboard</span>
 			</a>
 		</li>
-		<li>
-			<a href="user.php">
-				<i class="fa fa-users" aria-hidden="true"></i>
-				<span>Manage Users</span>
-			</a>
-		</li>
+		<!-- Removed Manage Users link -->
 		<li>
 			<a href="create_task.php">
 				<i class="fa fa-plus" aria-hidden="true"></i>

@@ -21,9 +21,9 @@ if (isset($_SESSION['id'])) {
 		<?php include "inc/nav.php" ?>
 		<section class="section-1">
 			<h4 class="title">Edit Profile <a href="profile.php">Profile</a></h4>
-         <form class="form-1"
-			      method="POST"
-			      action="app/update-profile.php">
+		 <form class="form-1"
+				  method="POST"
+				  action="app/update-profile.php">
 			      <?php if (isset($_GET['error'])) {?>
       	  	<div class="danger" role="alert">
 			  <?php echo stripcslashes($_GET['error']); ?>
@@ -35,22 +35,16 @@ if (isset($_SESSION['id'])) {
 			  <?php echo stripcslashes($_GET['success']); ?>
 			</div>
       	  <?php } ?>
-				<div class="input-holder">
-					<lable>Full Name</lable>
-					<input type="text" name="full_name" class="input-1" placeholder="Full Name" value="<?=$user['full_name']?>"><br>
-				</div>
+
+
 
 				<div class="input-holder">
-					<lable>Old Password</lable>
-					<input type="text" value="**********" name="password" class="input-1" placeholder="Old Password"><br>
+					<lable>User Name</lable>
+					<input type="text" name="username" class="input-1" placeholder="User Name" value="<?=$user['username']?>"><br>
 				</div>
 				<div class="input-holder">
-					<lable>New Password</lable>
-					<input type="text" name="new_password" class="input-1" placeholder="New Password"><br>
-				</div>
-				<div class="input-holder">
-					<lable>Confirm Password</lable>
-					<input type="text" name="confirm_password" class="input-1" placeholder="Confirm Password"><br>
+					<lable>Email</lable>
+					<input type="email" name="email" class="input-1" placeholder="Email" value="<?=$user['email']?>"><br>
 				</div>
 
 				<button class="edit-btn">Change</button>

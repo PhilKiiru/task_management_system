@@ -20,6 +20,7 @@ if (isset($_SESSION["user"])) {
             <h2 class="text-center mb-4">Registration</h2>
         <?php
         if (isset($_POST["submit"])) {
+           $full_name = $_POST["full_name"];
            $user_name = $_POST["username"];
            $email = $_POST["email"];
            $password = $_POST["password"];
@@ -27,15 +28,13 @@ if (isset($_SESSION["user"])) {
 
            $errors = array();
 
-           if (empty($user_name) || empty($email) || empty($password)) {
+           if (empty($full_name) || empty($user_name) || empty($email) || empty($password)) {
                array_push($errors, "All fields are required");
            }
            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                array_push($errors, "Email is not valid");
            }
-           // Password length validation removed as requested
            require_once "DB_connection.php";
-           // Check if email already exists using PDO
            $sql = "SELECT * FROM users WHERE email = :email";
            $stmt = $conn->prepare($sql);
            $stmt->bindParam(":email", $email);
@@ -48,9 +47,9 @@ if (isset($_SESSION["user"])) {
                    echo "<div class='alert alert-danger'>$error</div>";
                }
            } else {
-               // Insert new user using PDO
-               $sql = "INSERT INTO users (username, email, password) VALUES (:username, :email, :password)";
+               $sql = "INSERT INTO users (full_name, username, email, password) VALUES (:full_name, :username, :email, :password)";
                $stmt = $conn->prepare($sql);
+               $stmt->bindParam(":full_name", $full_name);
                $stmt->bindParam(":username", $user_name);
                $stmt->bindParam(":email", $email);
                $stmt->bindParam(":password", $passwordHash);
@@ -60,11 +59,14 @@ if (isset($_SESSION["user"])) {
                    die("Something went wrong");
                }
            }
-          
-
         }
+
+        
         ?>
         <form action="register.php" method="post">
+            <div class="form-group mb-3">
+                <input type="text" class="form-control" name="full_name" placeholder="Full Name:" required>
+            </div>
             <div class="form-group mb-3">
                 <input type="text" class="form-control" name="username" placeholder="User Name:" required>
             </div>
