@@ -9,14 +9,14 @@ if (isset($_SESSION['id'])) {
     	 header("Location: tasks.php");
     	 exit();
     }
-    $id = $_GET['id'];
-    $task = get_task_by_id($conn, $id);
+	$id = $_GET['id'];
+	$task = get_task_by_id($conn, $id);
 
-    if ($task == 0) {
-    	 header("Location: tasks.php");
-    	 exit();
-    }
-   $users = get_all_users($conn);
+	// Only allow editing if the logged-in user owns the task
+	if ($task == 0 || $task['assigned_to'] != $_SESSION['id']) {
+		header("Location: tasks.php");
+		exit();
+	}
  ?>
 <!DOCTYPE html>
 <html>
@@ -34,8 +34,8 @@ if (isset($_SESSION['id'])) {
 		<section class="section-1">
 			<h4 class="title">Edit Task <a href="tasks.php">Tasks</a></h4>
 			<form class="form-1"
-			      method="POST"
-			      action="app/update-task.php">
+				method="POST"
+				action="/task_management_system/app/update_task.php">
 			      <?php if (isset($_GET['error'])) {?>
       	  	<div class="danger" role="alert">
 			  <?php echo stripcslashes($_GET['error']); ?>
@@ -55,24 +55,12 @@ if (isset($_SESSION['id'])) {
 					<lable>Description</lable>
 					<textarea name="description" rows="5" class="input-1" ><?=$task['description']?></textarea><br>
 				</div>
-				<div class="input-holder">
-					<lable>Snooze</lable>
-					<input type="date" name="due_date" class="input-1" placeholder="Snooze" value="<?=$task['due_date']?>"><br>
-				</div>
+				   <div class="input-holder">
+					   <lable>Due Date</lable>
+					   <input type="date" name="due_date" class="input-1" placeholder="Due Date" value="<?=$task['due_date']?>"><br>
+				   </div>
 				
-            <div class="input-holder">
-					<lable>Assigned to</lable>
-					<select name="assigned_to" class="input-1">
-						<option value="0">Select employee</option>
-						<?php if ($users !=0) { 
-							foreach ($users as $user) {
-								if ($task['assigned_to'] == $user['id']) { ?>
-									<option selected value="<?=$user['id']?>"><?=$user['full_name']?></option>
-						<?php }else{ ?>
-                  <option value="<?=$user['id']?>"><?=$user['full_name']?></option>
-						<?php } } } ?>
-					</select><br>
-				</div>
+			<!-- Assigned to dropdown removed: users can only edit their own tasks -->
 				<input type="text" name="id" value="<?=$task['id']?>" hidden>
 
 				<button class="edit-btn">Update</button>

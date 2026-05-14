@@ -7,25 +7,14 @@ if (isset($_SESSION['id'])) {
     include "app/Model/User.php";
     
     $text = "All Task";
-    if (isset($_GET['due_date']) &&  $_GET['due_date'] == "Due Today") {
-    	$text = "Due Today";
-      $tasks = get_all_tasks_due_today($conn);
-      $num_task = count_tasks_due_today($conn);
-
-    }else if (isset($_GET['due_date']) &&  $_GET['due_date'] == "Overdue") {
-    	$text = "Overdue";
-      $tasks = get_all_tasks_overdue($conn);
-      $num_task = count_tasks_overdue($conn);
-
-    }else if (isset($_GET['due_date']) &&  $_GET['due_date'] == "No Deadline") {
-    	$text = "No Deadline";
-      $tasks = get_all_tasks_NoDeadline($conn);
-      $num_task = count_tasks_NoDeadline($conn);
-
-    }else{
-    	 $tasks = get_all_tasks($conn);
-       $num_task = count_tasks($conn);
-    }
+		if (isset($_GET['due_date']) &&  $_GET['due_date'] == "Due Today") {
+			$text = "Due Today";
+			$tasks = get_all_tasks_due_today($conn, $_SESSION['id']);
+			$num_task = is_array($tasks) ? count($tasks) : 0;
+		}else{
+			 $tasks = get_all_tasks($conn, $_SESSION['id']);
+			 $num_task = is_array($tasks) ? count($tasks) : 0;
+		}
     $users = get_all_users($conn);
     
 
@@ -46,9 +35,7 @@ if (isset($_SESSION['id'])) {
 		<section class="section-1">
 			<h4 class="title-2">
 				<a href="create_task.php" class="btn">Create Task</a>
-				<a href="tasks.php?due_date=Due Today">Due Today</a>
-				<a href="tasks.php?due_date=Overdue">Overdue</a>
-				<a href="tasks.php?due_date=No Deadline">No Deadline</a>
+				  <a href="tasks.php?due_date=Due Today">Due Today</a>
 				<a href="tasks.php">All Tasks</a>
  
 			</h4>
@@ -64,8 +51,8 @@ if (isset($_SESSION['id'])) {
 					<th>#</th>
 					<th>Title</th>
 					<th>Description</th>
-					<!-- Removed Assigned To column header -->
-					<th>Due Date</th>
+					
+					   <th>Due Date</th>
 					<th>Status</th>
 					<th>Action</th>
 				</tr>
@@ -75,13 +62,16 @@ if (isset($_SESSION['id'])) {
 					<td><?=$task['title']?></td>
 					<td><?=$task['description']?></td>
 					<!-- Removed Assigned To column value -->
-	            <td><?php if($task['due_date'] == "") echo "No Deadline";
-	                      else echo $task['due_date'];
-	               ?></td>
+					<td><?php if($task['due_date'] == "") echo "No Deadline";
+								 else echo $task['due_date'];
+						?></td>
 	            <td><?=$task['status']?></td>
 					<td>
-						<a href="edit-task.php?id=<?=$task['id']?>" class="edit-btn">Edit</a>
-						<a href="delete-task.php?id=<?=$task['id']?>" class="delete-btn">Delete</a>
+						<a href="edit_task.php?id=<?=$task['id']?>" class="edit-btn">Edit</a>
+						<a href="delete_task.php?id=<?=$task['id']?>" class="delete-btn">Delete</a>
+						<?php if ($task['status'] != 'completed') { ?>
+							<a href="mark_complete.php?id=<?=$task['id']?>" class="complete-btn" onclick="return confirm('Mark this task as completed?');">Mark as Completed</a>
+						<?php } ?>
 					</td>
 				</tr>
 			   <?php	} ?>

@@ -301,11 +301,11 @@
 	margin-bottom: 10px;
 }
 .dashboard {
-	display: flex;
-	max-width: 650px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 20px;
+	max-width: 800px;
 	width: 95%;
-	justify-content: space-between;
-	flex-wrap: wrap;
 }
 .dashboard-item {
     text-align: center;
@@ -320,7 +320,10 @@
     font-size: 30px;
     margin-bottom: 5px;
 }
-.dashboard-item span{
-	display: block;
-    color: #fff;
+.dashboard-item {
+	text-align: center;
+	background: #262931;
+	padding: 30px 5px;
+	border-radius: 8px;
+	color: #fff;
 }

@@ -44,10 +44,10 @@ if (isset($_SESSION['id'])) {
 					<lable>Description</lable>
 					<textarea type="text" name="description" class="input-1" placeholder="Description"></textarea><br>
 				</div>
-				<div class="input-holder">
-					<lable>Due Date</lable>
-					<input type="date" name="due_date" class="input-1" placeholder="Due Date"><br>
-				</div>
+				   <div class="input-holder">
+					   <lable>Due Date</lable>
+					   <input type="date" name="due_date" class="input-1" placeholder="Due Date"><br>
+				   </div>
 
 				<button class="edit-btn">Create Task</button>
 			</form>

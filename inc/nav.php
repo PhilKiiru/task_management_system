@@ -12,7 +12,7 @@
 				$user_sidebar = get_user_by_id($conn, $_SESSION['id']);
 			}
 		}
-		?>
+		?> 
 		<h4>
 			<?php
 			if (!empty($user_sidebar['full_name'])) {
@@ -31,7 +31,7 @@
 				<span>Dashboard</span>
 			</a>
 		</li>
-		<!-- Removed Manage Users link -->
+		<!-- No user management or user list links shown -->
 		<li>
 			<a href="create_task.php">
 				<i class="fa fa-plus" aria-hidden="true"></i>
@@ -45,23 +45,12 @@
 			</a>
 		</li>
 		<li>
-			<a href="my_task.php">
-				<i class="fa fa-tasks" aria-hidden="true"></i>
-				<span>My Task</span>
-			</a>
-		</li>
-		<li>
 			<a href="profile.php">
 				<i class="fa fa-user" aria-hidden="true"></i>
 				<span>Profile</span>
 			</a>
 		</li>
-		<li>
-			<a href="notifications.php">
-				<i class="fa fa-bell" aria-hidden="true"></i>
-				<span>Notifications</span>
-			</a>
-		</li>
+		<!-- Removed Notifications link from navigation -->
 		<li>
 			<a href="logout.php">
 				<i class="fa fa-sign-out" aria-hidden="true"></i>
